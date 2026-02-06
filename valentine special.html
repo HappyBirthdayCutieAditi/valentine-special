@@ -1,0 +1,253 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aditi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Pacifico&family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --accent-pink: #ff4d6d;
+  --btn-yes: #ff7096;
+  --btn-no: #f0f0f0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #ff8fb3 0%, transparent 65%),
+    radial-gradient(circle at bottom, #ff7aa8 0%, transparent 65%),
+    linear-gradient(180deg, #ff6f9f 0%, #ff8db5 50%, #ff6fa0 100%);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 18px;
+  opacity: 0.4;
+  animation: floatUp 14s linear infinite;
+  pointer-events: none;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.4; }
+  100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+}
+
+/* Card */
+.card {
+  background: linear-gradient(180deg, #ffffff, #fff5fa);
+  padding: 36px;
+  border-radius: 45px;
+  box-shadow: 0 25px 45px rgba(255,105,180,.3);
+  width: 85%;
+  max-width: 400px;
+  text-align: center;
+  animation: cardIn 0.9s ease;
+}
+@keyframes cardIn {
+  from { opacity:0; transform: translateY(40px) scale(0.95); }
+  to { opacity:1; transform: translateY(0) scale(1); }
+}
+
+/* Intro text (4 pages only) */
+#introText {
+  font-family: 'Baloo 2', cursive;
+  color: #ff5f8f;
+  font-size: 2.15rem;
+  line-height: 1.25;
+  margin-bottom: 22px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Headings */
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: var(--accent-pink);
+  font-size: 2.8rem;
+  margin-bottom: 18px;
+}
+
+/* Buttons */
+button {
+  border: none;
+  padding: 14px 36px;
+  border-radius: 35px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  transition: transform 0.35s ease;
+}
+button:hover { transform: scale(1.05); }
+
+/* Click Me */
+#clickBtn {
+  background: linear-gradient(135deg, #ff4d88, #ff85ad);
+  color: white;
+  box-shadow: 0 12px 30px rgba(255,77,136,.45);
+  animation: pulse 2.5s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff5f8f, #ff8fb3);
+  color: white;
+}
+#noBtn {
+  background: var(--btn-no);
+  color: #888;
+  margin-left: 15px;
+  transition: all 0.6s ease;
+}
+
+/* Love letter */
+.love-letter {
+  display: none;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.7rem;
+  margin-top: 22px;
+  color: #7d4f50;
+}
+
+/* Secret image */
+.secret-img {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 25px;
+  margin: 15px auto;
+  display: block;
+}
+
+/* Hide */
+#questionCard, #success { display:none; }
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="card" id="introCard">
+  <div id="introText">Hey Beautiful… 💖</div>
+  <button id="clickBtn" onclick="nextIntro()">Click Me</button>
+</div>
+
+<!-- QUESTION -->
+<div class="card" id="questionCard">
+  <h1>For Aditi ❤️</h1>
+  <p id="question-text">Will you be my Valentine? 👉👈👀</p>
+  <button id="yesBtn" onclick="celebrate()">Yes ✨</button>
+  <button id="noBtn" onclick="handleNo()">No 🙈</button>
+</div>
+
+<!-- SUCCESS -->
+<div class="card" id="success">
+  <h1 style="font-size:2.4rem;margin-top:5px;">
+   <br> <br><br>I love you endlessly ❤️
+  </h1>
+
+  <img
+    class="secret-img"
+    src="https://lh3.googleusercontent.com/d/1bV7FJv4A_jB1NlXsv-88DE3j14AiT43W"
+    alt="Dudu Bubu Love"
+  />
+
+  <p>You found my secret… just like I found you 💕</p>
+
+  <div class="love-letter" id="letter">
+    My Dearest Aditi,<br><br>
+    You are my favorite feeling, my calm, and my happiest thought.
+    I promise to choose you today, tomorrow, and forever.<br><br>
+    Always yours,<br>
+    Sachin ❤️
+  </div>
+</div>
+
+<script>
+/* Hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 14000);
+}, 1200);
+
+/* Intro flow */
+const introTexts = [
+  "Hey Beautiful… 💖",
+  "We've made so many memories together… 💕",
+  "And you make me smile every single day… ✨",
+  "So... I have a little question for you 👀"
+];
+let introIndex = 0;
+const introTextEl = document.getElementById("introText");
+
+function nextIntro() {
+  introTextEl.style.opacity = 0;
+  introTextEl.style.transform = "translateY(15px)";
+  setTimeout(() => {
+    introIndex++;
+    if (introIndex < introTexts.length) {
+      introTextEl.innerText = introTexts[introIndex];
+      introTextEl.style.opacity = 1;
+      introTextEl.style.transform = "translateY(0)";
+    } else {
+      document.getElementById("introCard").style.display = "none";
+      document.getElementById("questionCard").style.display = "block";
+    }
+  }, 550);
+}
+
+/* No logic */
+let clickCount = 0;
+const noMessages = [
+  "Are you sure, Aditi? 🥺",
+  "Think again… 💭",
+  "I'll be sad 😢",
+  "Don't do this 💔",
+  "Only one choice left 😉"
+];
+
+function handleNo() {
+  clickCount++;
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const text = document.getElementById("question-text");
+
+  if (clickCount < noMessages.length) {
+    text.innerText = noMessages[clickCount-1];
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 120) + "px";
+    yesBtn.style.transform = `scale(${1 + clickCount * 0.12})`;
+  } else {
+    noBtn.style.display = "none";
+    yesBtn.style.transform = "scale(1.5)";
+    text.innerText = "Only one option left 😌";
+  }
+}
+
+function celebrate() {
+  document.getElementById("questionCard").style.display = "none";
+  document.getElementById("success").style.display = "block";
+  document.getElementById("letter").style.display = "block";
+}
+</script>
+
+</body>
+</html>
